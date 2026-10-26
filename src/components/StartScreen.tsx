@@ -118,8 +118,8 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
       </div>
 
       {/* Logo */}
-      <header className="animate-slam relative shrink-0 my-0.5 text-center select-none sm:my-1">
-        <div className="font-display text-3xl leading-[0.85] tracking-wide [filter:drop-shadow(3px_3px_0_#120725)_drop-shadow(0_0_18px_rgba(255,61,154,0.5))] sm:text-5xl md:text-6xl">
+      <header className="animate-slam relative shrink-0 my-0 text-center select-none">
+        <div className="font-display text-2xl leading-[0.85] tracking-wide [filter:drop-shadow(2px_2px_0_#120725)_drop-shadow(0_0_12px_rgba(255,61,154,0.4))] sm:text-3xl md:text-4xl">
           <span className="bg-gradient-to-b from-soul-gold via-soul-orange to-soul-pink bg-clip-text text-transparent [-webkit-text-stroke:0]">
             SOUL
           </span>{" "}
@@ -127,23 +127,23 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
             FIGHTER
           </span>
         </div>
-        <div className="mt-1 flex items-center justify-center gap-1.5 sm:mt-1.5 sm:gap-2">
-          <span className="clip-slant bg-soul-pink px-2.5 py-0.5 font-display text-xs tracking-widest text-white sm:px-4 sm:py-1 sm:text-lg">
+        <div className="mt-0.5 flex items-center justify-center gap-1.5 sm:mt-1 sm:gap-2">
+          <span className="clip-slant bg-soul-pink px-2 py-0.5 font-display text-[10px] tracking-widest text-white sm:px-3 sm:text-xs">
             {t("header.memory_game")}
           </span>
-          <span className="clip-slant-r bg-soul-gold px-2 py-0.5 font-display text-[11px] tracking-widest text-soul-ink sm:px-3 sm:py-1 sm:text-base">
+          <span className="clip-slant-r bg-soul-gold px-1.5 py-0.5 font-display text-[9.5px] tracking-widest text-soul-ink sm:px-2.5 sm:text-[11px]">
             {t("header.remastered")}
           </span>
         </div>
       </header>
 
       {/* Roster Strip: MOBILE MARQUEE (< md) com loop infinito contínuo */}
-      <div className="shrink-0 my-0.5 sm:my-1 w-full max-w-full overflow-hidden py-3 -my-2 md:hidden">
-        <div className="flex w-max gap-2 animate-sf-marquee px-1 pointer-events-none select-none">
+      <div className="shrink-0 my-0.5 w-full max-w-full overflow-hidden py-1.5 -my-1 md:hidden">
+        <div className="flex w-max gap-1.5 animate-sf-marquee px-1 pointer-events-none select-none">
           {[...BASE_FIGHTERS, ...BASE_FIGHTERS].map((f, i) => (
             <div
               key={`${f.id}-${i}`}
-              className="group relative h-18 w-13 min-[480px]:h-22 min-[480px]:w-16 shrink-0 -skew-x-6 overflow-hidden rounded-lg border-2 shadow-xl"
+              className="group relative h-14 w-10 min-[480px]:h-16 min-[480px]:w-12 shrink-0 -skew-x-6 overflow-hidden rounded-md border-2 shadow-lg"
               style={{ borderColor: f.color }}
               title={f.name}
             >
@@ -153,7 +153,7 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                 className="h-full w-full scale-125 object-cover object-top transition duration-300 group-hover:scale-150"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-0.5 text-center">
-                <span className="font-display block text-[8px] min-[480px]:text-[9px] truncate" style={{ color: f.color }}>
+                <span className="font-display block text-[7.5px] min-[480px]:text-[8px] truncate" style={{ color: f.color }}>
                   {f.name}
                 </span>
               </div>
@@ -163,11 +163,11 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
       </div>
 
       {/* Roster Strip: DESKTOP (>= md) quebra a caixa para mostrar todos os 10 sem cortar e sem marquee */}
-      <div className="shrink-0 my-1 hidden md:flex w-full max-w-5xl lg:max-w-6xl items-center justify-center gap-2 lg:gap-3 py-4 -my-2 px-2 overflow-visible">
+      <div className="shrink-0 my-0.5 hidden md:flex w-full max-w-5xl lg:max-w-6xl items-center justify-center gap-1.5 lg:gap-2 py-1 -my-0.5 px-2 overflow-visible">
         {BASE_FIGHTERS.map((f, i) => (
           <div
             key={f.id}
-            className="animate-deal group relative md:h-28 md:w-20 lg:h-32 lg:w-23 shrink-0 -skew-x-6 overflow-hidden rounded-xl border-2 transition duration-300 hover:scale-120 hover:z-30 hover:rotate-0 shadow-xl cursor-pointer"
+            className="animate-deal group relative md:h-16 md:w-12 lg:h-18 lg:w-13 shrink-0 -skew-x-6 overflow-hidden rounded-lg border-2 transition duration-300 hover:scale-115 hover:z-30 hover:rotate-0 shadow-lg cursor-pointer"
             style={{ animationDelay: `${i * 35}ms`, borderColor: f.color }}
             title={f.name}
           >
@@ -176,8 +176,8 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
               alt={f.name}
               className="h-full w-full scale-125 object-cover object-top transition duration-300 group-hover:scale-150"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-1 text-center">
-              <span className="font-display block text-[10px] lg:text-xs truncate" style={{ color: f.color }}>
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/50 to-transparent p-0.5 text-center">
+              <span className="font-display block text-[8px] lg:text-[9px] truncate" style={{ color: f.color }}>
                 {f.name}
               </span>
             </div>
@@ -186,9 +186,9 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
       </div>
 
       {/* Painel Principal com Altura Adaptável (Nunca corta o botão e não pula entre abas) */}
-      <div className="w-full max-w-3xl md:max-w-4xl flex-1 min-h-0 max-h-[380px] sm:max-h-[430px] md:max-h-[450px] flex flex-col justify-between rounded-2xl border border-white/15 bg-soul-ink/90 p-2.5 sm:p-4 shadow-[0_20px_60px_-15px_rgba(255,61,154,0.4)] backdrop-blur-md">
+      <div className="w-full max-w-3xl md:max-w-4xl flex-1 min-h-0 max-h-[440px] md:max-h-[460px] flex flex-col justify-between rounded-2xl border border-white/15 bg-soul-ink/90 p-2 sm:p-3 md:p-3.5 shadow-[0_20px_60px_-15px_rgba(255,61,154,0.4)] backdrop-blur-md">
         {/* Abas Superiores do Painel */}
-        <div className="mb-2 grid grid-cols-3 gap-1 shrink-0 rounded-full bg-black/40 p-1 sm:mb-2.5">
+        <div className="mb-1.5 grid grid-cols-3 gap-1 shrink-0 rounded-full bg-black/40 p-1 sm:mb-2">
           {(
             [
               ["play", t("tabs.play")],
@@ -216,14 +216,14 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
         {/* Conteúdo do Painel */}
         <div className="flex-1 min-h-0 flex flex-col justify-between overflow-hidden pr-0.5">
           {panel === "play" && (
-            <form onSubmit={submit} className="h-full flex-1 min-h-0 flex flex-col justify-between gap-1.5 sm:gap-2.5 overflow-hidden">
+            <form onSubmit={submit} className="h-full flex-1 min-h-0 flex flex-col justify-between gap-1 sm:gap-1.5 overflow-hidden">
               {/* Área interna com rolagem garantida para telas curtas */}
-              <div className="flex-1 min-h-0 overflow-y-auto md:overflow-y-visible no-scrollbar pr-0.5 md:pr-0 space-y-2">
+              <div className="flex-1 min-h-0 overflow-y-auto no-scrollbar pr-0.5 space-y-1.5">
                 <div className="grid grid-cols-1 min-[480px]:grid-cols-2 gap-2 sm:gap-3 items-stretch">
                   {/* LADO ESQUERDO: Identidade na Arena + Nome do Lutador */}
                   <div className="flex flex-col justify-between gap-1.5">
                     {/* Seletor de Modo: Convidado vs Aster Account */}
-                    <div className="rounded-xl border border-white/10 bg-black/40 p-1.5 sm:p-2.5">
+                    <div className="rounded-xl border border-white/10 bg-black/40 p-1.5 sm:p-2">
                       <span className="mb-1 block text-[10px] font-bold tracking-wider text-white/50 uppercase sm:text-[11px]">
                         {t("identity.title")}
                       </span>
@@ -234,16 +234,16 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                             sfx.click();
                             setMode("guest");
                           }}
-                          className={`flex flex-col items-start rounded-lg border p-1.5 text-left transition sm:rounded-xl ${
+                          className={`flex flex-col items-start rounded-lg border p-1 sm:p-1.5 text-left transition sm:rounded-xl ${
                             mode === "guest" && !user
                               ? "border-soul-gold/80 bg-soul-gold/15 text-white shadow-[0_0_12px_rgba(255,210,63,0.2)]"
                               : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10"
                           }`}
                         >
-                          <div className="flex items-center gap-1 font-bold text-[11px] sm:text-xs uppercase">
+                          <div className="flex items-center gap-1 font-bold text-[10px] sm:text-[11px] uppercase">
                             <span>👤</span> {t("identity.guest")}
                           </div>
-                          <span className="mt-0.5 text-[9px] sm:text-[10px] text-white/50 leading-tight">
+                          <span className="mt-0.5 text-[8.5px] sm:text-[9.5px] text-white/50 leading-tight">
                             {t("identity.guest_desc")}
                           </span>
                         </button>
@@ -258,17 +258,17 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                               setMode("account");
                             }
                           }}
-                          className={`flex flex-col items-start rounded-lg border p-1.5 text-left transition sm:rounded-xl ${
+                          className={`flex flex-col items-start rounded-lg border p-1 sm:p-1.5 text-left transition sm:rounded-xl ${
                             user || mode === "account"
                               ? "border-soul-cyan/80 bg-soul-cyan/15 text-white shadow-[0_0_12px_rgba(62,224,255,0.2)]"
                               : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10"
                           }`}
                         >
-                          <div className="flex items-center gap-1 font-bold text-[11px] sm:text-xs uppercase text-soul-cyan">
+                          <div className="flex items-center gap-1 font-bold text-[10px] sm:text-[11px] uppercase text-soul-cyan">
                             <span>✨</span> {t("identity.account")}
                             <VerifiedBadge className="h-3 w-3" />
                           </div>
-                          <span className="mt-0.5 text-[9px] sm:text-[10px] text-white/50 leading-tight">
+                          <span className="mt-0.5 text-[8.5px] sm:text-[9.5px] text-white/50 leading-tight">
                             {user && profile ? t("identity.account_desc_logged") : t("identity.account_desc_guest")}
                           </span>
                         </button>
@@ -276,11 +276,11 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
 
                       {/* Banner da Conta se logado */}
                       {user && profile ? (
-                        <div className="mt-1.5 flex items-center justify-between rounded-lg bg-soul-cyan/10 border border-soul-cyan/25 px-2 py-1 text-xs">
+                        <div className="mt-1 flex items-center justify-between rounded-lg bg-soul-cyan/10 border border-soul-cyan/25 px-2 py-0.5 text-xs">
                           <div className="flex items-center gap-1.5">
                             <PlayerAvatar profile={profile} name={profile.full_name || ""} size="sm" />
                             <div className="min-w-0">
-                              <div className="flex items-center gap-1 font-bold text-white text-[11px] sm:text-xs">
+                              <div className="flex items-center gap-1 font-bold text-white text-[10px] sm:text-[11px]">
                                 <span className="truncate">{profile.full_name || profile.channel}</span>
                                 <VerifiedBadge className="h-3 w-3 shrink-0" />
                                 {profile.is_vip && <VipBadge className="text-[9px] px-1 py-0 shrink-0" />}
@@ -299,7 +299,7 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                           </button>
                         </div>
                       ) : (
-                        <div className="mt-1.5 flex items-center gap-1 rounded-lg bg-white/5 border border-white/5 px-2 py-0.5 text-[9.5px] sm:text-[10px] text-white/50">
+                        <div className="mt-1 flex items-center gap-1 rounded-lg bg-white/5 border border-white/5 px-2 py-0.5 text-[9px] sm:text-[9.5px] text-white/50">
                           <span className="text-soul-gold text-xs">💡</span>
                           <span>{t("identity.account_hint")}</span>
                         </div>
@@ -308,24 +308,24 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
 
                     {/* Input do Nome do Lutador */}
                     <label className="block">
-                      <span className="mb-0.5 block text-[10px] font-bold tracking-widest text-white/60 uppercase sm:text-xs">
+                      <span className="mb-0.5 block text-[9.5px] font-bold tracking-widest text-white/60 uppercase sm:text-[11px]">
                         {t("identity.fighter_name_label")}
                       </span>
                       <input
                         value={name}
                         onChange={(e) => setName(e.target.value.slice(0, 16))}
                         placeholder={t("identity.fighter_name_placeholder")}
-                        className="w-full rounded-xl border border-white/15 bg-black/40 px-3 py-1.5 text-sm font-semibold text-white placeholder-white/30 outline-none transition focus:border-soul-gold sm:py-2 sm:text-base"
+                        className="w-full rounded-xl border border-white/15 bg-black/40 px-2.5 py-1 text-xs sm:text-sm font-semibold text-white placeholder-white/30 outline-none transition focus:border-soul-gold sm:py-1.5"
                       />
                     </label>
                   </div>
 
                   {/* LADO DIREITO: Dificuldades */}
                   <div className="flex flex-col justify-between">
-                    <span className="mb-0.5 block text-[10px] font-bold tracking-widest text-white/60 uppercase sm:text-xs">
+                    <span className="mb-0.5 block text-[9.5px] font-bold tracking-widest text-white/60 uppercase sm:text-[11px]">
                       {t("diff.title")}
                     </span>
-                    <div className="flex flex-col gap-1 sm:gap-1.5 flex-1 justify-between">
+                    <div className="flex flex-col gap-1 flex-1 justify-between">
                       {DIFFICULTIES.map((d) => (
                         <button
                           type="button"
@@ -334,7 +334,7 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                             sfx.click();
                             setDiff(d.id);
                           }}
-                          className={`relative overflow-hidden rounded-lg sm:rounded-xl border px-2.5 py-1.5 text-left transition flex items-center justify-between ${
+                          className={`relative overflow-hidden rounded-lg border px-2 py-1 text-left transition flex items-center justify-between ${
                             diff === d.id
                               ? "border-soul-gold bg-soul-gold/15 shadow-[0_0_12px_rgba(255,210,63,0.25)] ring-1 ring-soul-gold/70"
                               : "border-white/10 bg-black/30 hover:border-white/30 hover:bg-white/5"
@@ -343,24 +343,24 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
                           <div className={`absolute inset-y-0 left-0 w-1 sm:w-1.5 bg-gradient-to-b ${d.accent}`} />
                           <div className="pl-1 min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-display text-sm tracking-wide sm:text-base">{t(`diff.${d.id}.label`)}</span>
-                              <span className="text-[9px] font-bold tracking-wide text-soul-gold uppercase sm:text-[10px]">
+                              <span className="font-display text-xs tracking-wide sm:text-sm">{t(`diff.${d.id}.label`)}</span>
+                              <span className="text-[8.5px] font-bold tracking-wide text-soul-gold uppercase sm:text-[9.5px]">
                                 {t(`diff.${d.id}.tag`)}
                               </span>
-                              <span className="rounded bg-soul-pink/20 px-1 py-0.2 text-[8.5px] font-bold text-soul-pink border border-soul-pink/30 sm:text-[9.5px]">
+                              <span className="rounded bg-soul-pink/20 px-1 py-0.2 text-[8px] font-bold text-soul-pink border border-soul-pink/30 sm:text-[9px]">
                                 {t("diff.pts_badge", { multiplier: d.scoreMultiplier.toFixed(1) })}
                               </span>
-                              <span className="rounded bg-soul-cyan/20 px-1 py-0.2 text-[8.5px] font-bold text-soul-cyan border border-soul-cyan/30 sm:text-[9.5px]">
+                              <span className="rounded bg-soul-cyan/20 px-1 py-0.2 text-[8px] font-bold text-soul-cyan border border-soul-cyan/30 sm:text-[9px]">
                                 💡 {d.hints} {t("diff.hints_badge")}
                               </span>
                             </div>
-                            <p className="text-[9.5px] sm:text-[10px] leading-tight text-white/60 truncate">
+                            <p className="text-[9px] sm:text-[9.5px] leading-tight text-white/60 truncate">
                               {t(`diff.${d.id}.desc`)}
                             </p>
                           </div>
-                          <div className="ml-1.5 flex shrink-0 items-center">
+                          <div className="ml-1 flex shrink-0 items-center">
                             <span
-                              className={`h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full border transition ${
+                              className={`h-2 w-2 rounded-full border transition ${
                                 diff === d.id
                                   ? "bg-soul-gold border-soul-gold shadow-[0_0_8px_#ffd23f]"
                                   : "border-white/30"
@@ -378,7 +378,7 @@ export default function StartScreen({ onStart, initialDiff }: Props) {
               <button
                 type="submit"
                 disabled={!valid}
-                className="shrink-0 font-display group relative mt-1 w-full overflow-hidden rounded-xl bg-gradient-to-r from-soul-orange via-soul-pink to-soul-violet py-2 text-xl sm:py-2.5 sm:text-2xl tracking-widest text-white shadow-lg transition enabled:hover:scale-[1.01] enabled:active:scale-95 disabled:cursor-not-allowed disabled:from-zinc-600 disabled:via-zinc-600 disabled:to-zinc-700 disabled:text-white/40"
+                className="shrink-0 font-display group relative mt-0.5 w-full overflow-hidden rounded-xl bg-gradient-to-r from-soul-orange via-soul-pink to-soul-violet py-1.5 text-lg sm:py-2 sm:text-xl tracking-widest text-white shadow-lg transition enabled:hover:scale-[1.01] enabled:active:scale-95 disabled:cursor-not-allowed disabled:from-zinc-600 disabled:via-zinc-600 disabled:to-zinc-700 disabled:text-white/40"
               >
                 <span className="relative z-10">{valid ? t("play_btn.ready") : t("play_btn.need_name")}</span>
                 {valid && (
