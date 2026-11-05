@@ -139,6 +139,6 @@ npm run build
 ---
 
 <div align="center">
-  <img src="./public/images/Gwen_Chibi_Soul_Fighter.png" alt="Gwen Chibi Soul Fighter" width="70" />
+  <img src="./public/images/logo.svg" alt="Soul Fighter Memory Game" width="80" />
   <p><sub>Feito com carinho e paixão pelo torneio Soul Fighter ✂️✨</sub></p>
 </div>
