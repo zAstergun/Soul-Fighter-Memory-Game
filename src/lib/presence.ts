@@ -83,18 +83,13 @@ export function startPresenceHeartbeat(
     clearInterval(presenceInterval);
   }
 
-  // Ping inicial imediato
+  // Ping inicial imediato (sem polling curto para economizar Log Ingestion no Supabase)
+  let lastPingAt = Date.now();
   sendPresencePing(getState());
 
-  // Heartbeat a cada 25 segundos
-  presenceInterval = window.setInterval(() => {
-    if (document.visibilityState === "visible") {
-      sendPresencePing(getState());
-    }
-  }, 25000);
-
   const onVisibilityChange = () => {
-    if (document.visibilityState === "visible") {
+    if (document.visibilityState === "visible" && Date.now() - lastPingAt >= 15 * 60 * 1000) {
+      lastPingAt = Date.now();
       sendPresencePing(getState());
     }
   };
